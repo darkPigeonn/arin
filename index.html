@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teman Tumbuh — Katharina Anggun Dwi Novitasari, S.Psi.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#f4f7f5',
+                            100: '#e5ebe6',
+                            200: '#ccdcd0',
+                            600: '#5f7d67',
+                            700: '#4e6755',
+                            800: '#3f5345',
+                            900: '#2d3d32',
+                        },
+                        terracotta: {
+                            100: '#fbebdf',
+                            200: '#f5cca9',
+                            500: '#d98852',
+                            600: '#c2713c',
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f7f3eb',
+                            200: '#ebdcc5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdfbf7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ccdcd0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5f7d67;
+        }
+
+        /* Ambient subtle animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-sage-900 font-sans selection:bg-terracotta-200 selection:text-sage-900 relative overflow-x-hidden">
+
+    <!-- Interactive Ambient Background Canvas -->
+    <canvas id="ambientCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-40"></canvas>
+
+    <div class="relative z-10">
+        <!-- Header / Navigation -->
+        <header class="sticky top-0 bg-cream-50/80 backdrop-blur-md border-b border-sage-100 z-50 transition-all duration-300">
+            <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" class="flex items-center space-x-2">
+                    <span class="text-2xl font-serif font-bold text-sage-800 tracking-wide">teman<span class="text-terracotta-500">tumbuh.</span></span>
+                </a>
+                
+                <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-sage-700">
+            <a href="#filosofi" class="hover:text-terracotta-500 transition-colors">Filosofi</a>
+            <a href="#tentang" class="hover:text-terracotta-500 transition-colors">Tentang Arin</a>
+            <a href="#ruang-mengurai" class="hover:text-terracotta-500 transition-colors">Ruang Mengurai</a>
+            <a href="#layanan" class="hover:text-terracotta-500 transition-colors">Layanan</a>
+            <a href="#kontak" class="bg-sage-600 hover:bg-sage-700 text-white px-5 py-2 rounded-full shadow-sm hover:shadow-md transition-all">Mulai Cerita</a>
+        </nav>
+
+        <!-- Mobile menu button -->
+        <button id="mobileMenuBtn" class="md:hidden text-sage-800 focus:outline-none">
+            <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cream-100 border-b border-sage-100 px-6 py-4 space-y-3">
+        <a href="#filosofi" class="block text-sage-800 font-medium py-1">Filosofi</a>
+        <a href="#tentang" class="block text-sage-800 font-medium py-1">Tentang Arin</a>
+        <a href="#ruang-mengurai" class="block text-sage-800 font-medium py-1">Ruang Mengurai</a>
+                <a href="#layanan" class="block text-sage-800 font-medium py-1">Layanan</a>
+                <a href="#kontak" class="block bg-sage-600 text-white text-center py-2.5 rounded-full font-medium">Mulai Cerita</a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="min-h-[85vh] flex items-center py-12 px-6">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center w-full">
+                <!-- Left Content -->
+                <div class="md:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 bg-sage-100 text-sage-800 px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-pulse"></span>
+                        <span>Teman Berjalan Bersama</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-sage-900 leading-tight">
+                        Karena setiap proses bertumbuh tidak harus dihadapi <span class="text-terracotta-500 italic">sendirian.</span>
+                    </h1>
+                    
+                    <p class="text-lg text-sage-700 leading-relaxed max-w-xl">
+                        Selamat datang di ruang amanmu. Di sini, kita akan bersama-sama mengurai benang kusut dalam pikiran, menyembuhkan luka batin, dan menemukan arah melangkah dengan lebih kokoh.
+                    </p>
+
+                    <div class="inline-flex items-center space-x-2 text-sage-600 text-sm">
+                        <i class="fa-solid fa-compass text-terracotta-500 animate-spin-slow"></i>
+                        <span class="font-serif italic font-medium">"Ad Maiorem Natus Sum"</span>
+                        <span class="text-xs text-sage-500">— Aku dilahirkan untuk hal-hal yang lebih besar.</span>
+                    </div>
+
+                    <div class="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4">
+                        <a href="#ruang-mengurai" class="bg-terracotta-500 hover:bg-terracotta-600 text-white px-8 py-4 rounded-full text-center font-semibold shadow-lg shadow-terracotta-200 transition-all transform hover:-translate-y-0.5">
+                            Coba Urai Pikiranmu <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#kontak" class="border border-sage-600 hover:bg-sage-100 text-sage-800 px-8 py-4 rounded-full text-center font-semibold transition-all">
+                            Jadwalkan Sesi Temu
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="pt-8 grid grid-cols-3 gap-4 border-t border-sage-200/60 max-w-lg">
+                        <div>
+                            <span class="block text-2xl font-bold text-sage-800">S.Psi.</span>
+                            <span class="text-xs text-sage-600">Lulusan Klinis Psikologi</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold text-sage-800">100%</span>
+                            <span class="text-xs text-sage-600">Ruang Aman Bebas Penghakiman</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold text-sage-800">HRD</span>
+                            <span class="text-xs text-sage-600">Berpengalaman di Industri</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual -->
+                <div class="md:col-span-5 flex justify-center relative">
+                    <div class="relative w-80 h-80 sm:w-96 sm:h-96 rounded-full overflow-hidden border-[6px] border-white shadow-xl shadow-sage-200/50 z-10 bg-cream-200 float-anim">
+                        <!-- Displaying retrieved high quality mental health illustration -->
+                        <img src="http://googleusercontent.com/image_collection/image_retrieval/12532267518308697595_0" alt="Teman Tumbuh Safe Space Illustration" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <!-- Decorative shapes -->
+                    <div class="absolute -top-6 -right-6 w-24 h-24 bg-terracotta-100 rounded-full mix-blend-multiply filter blur-md opacity-70 z-0"></div>
+                    <div class="absolute -bottom-10 -left-6 w-32 h-32 bg-sage-200 rounded-full mix-blend-multiply filter blur-lg opacity-60 z-0"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy Section (Teman Berjalan vs Konseling) -->
+        <section id="filosofi" class="py-20 px-6 bg-sage-50 border-y border-sage-100">
+            <div class="max-w-4xl mx-auto text-center space-y-8">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-sage-800">
+                    Mengapa Memilih <span class="italic">"Teman Tumbuh"</span>?
+                </h2>
+                
+                <p class="text-lg md:text-xl text-sage-700 leading-relaxed max-w-3xl mx-auto">
+                    Sebagai lulusan Sarjana Psikologi (S.Psi.), saya sadar penuh akan pentingnya batasan kode etik. Di Teman Tumbuh, saya tidak membuka praktik "konseling klinis" ataupun melakukan "diagnosis" yang merupakan wewenang Psikolog Profesi.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left pt-6">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-sage-100">
+                        <div class="w-12 h-12 bg-sage-100 rounded-2xl flex items-center justify-center text-sage-700 mb-6">
+                            <i class="fa-solid fa-hands-holding text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-sage-800 mb-3">Pendekatan Humanis & Setara</h3>
+                        <p class="text-sage-600 text-sm leading-relaxed">
+                            Bukan sebagai penasihat medis yang mendiagnosis penyakitmu, melainkan sebagai kawan seperjalanan yang berdiri setara untuk mendengar, memahami, dan memvalidasi perasaanmu.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-sage-100">
+                        <div class="w-12 h-12 bg-terracotta-100 rounded-2xl flex items-center justify-center text-terracotta-600 mb-6">
+                            <i class="fa-solid fa-leaf text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-sage-800 mb-3">Fokus pada Psikoedukasi</h3>
+                        <p class="text-sage-600 text-sm leading-relaxed">
+                            Membekalimu dengan pemahaman diri (*self-awareness*), teknik pengelolaan emosi mandiri, serta cara menyembuhkan luka batin secara bertahap demi kebahagiaan jangka panjangmu.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="tentang" class="py-24 px-6 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Profile Text (Left/Right depending on screen) -->
+        <div class="lg:col-span-7 space-y-6">
+            <span class="text-terracotta-600 font-semibold tracking-wider uppercase text-sm">Berkenalan Lebih Dekat</span>
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-sage-800">
+                Katharina Anggun Dwi Novitasari, S.Psi.
+            </h2>
+            
+            <div class="inline-block bg-terracotta-100/60 border-l-4 border-terracotta-500 px-4 py-2 rounded-r-xl">
+                <p class="font-serif italic text-terracotta-700 text-sm md:text-base leading-none">
+                    "Ad Maiorem Natus Sum"
+                </p>
+                <p class="text-xs text-sage-700 mt-1">
+                    Aku dilahirkan untuk hal-hal yang lebih besar & mulia.
+                </p>
+            </div>
+            
+            <p class="text-sage-700 leading-relaxed">
+                Halo! Aku Arin. Perjalananku di dunia psikologi klinis membawaku pada sebuah kesadaran penting: <strong class="text-sage-900">banyak dari kita yang melangkah ke masa depan sambil menggendong luka masa lalu yang belum berdamai.</strong>
+            </p>
+            
+            <p class="text-sage-700 leading-relaxed">
+                Melalui penelitian skripsiku yang mendalam mengenai <span class="font-medium text-terracotta-600">Luka Batin (Inner Child Wounds)</span>, aku belajar bagaimana pola masa lalu secara tidak sadar membelenggu respon emosi kita hari ini.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+                <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-800">
+                    <i class="fa-solid fa-book-open mr-1.5 text-terracotta-500"></i> Jurnaling Reflektif
+                </span>
+                <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-800">
+                    <i class="fa-solid fa-heart mr-1.5 text-terracotta-500"></i> Pemulihan Luka Batin
+                </span>
+                <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-800">
+                    <i class="fa-solid fa-compass mr-1.5 text-terracotta-500"></i> Eksplorasi Nilai Diri
+                </span>
+            </div>
+
+            <div class="p-6 bg-cream-100 rounded-2xl border-l-4 border-terracotta-500 space-y-3">
+                <h4 class="font-bold text-sage-800 flex items-center">
+                    <i class="fa-solid fa-briefcase mr-2 text-terracotta-500"></i> Perspektif Dunia Kerja & HRD
+                </h4>
+                <p class="text-sm text-sage-700 leading-relaxed">
+                    Pengalamanku bekerja sebagai HRD di dunia industri memberikan sudut pandang riil tentang tantangan karir, stres dunia kerja, kecemasan masa depan (*quarter-life crisis*), serta seni mengelola relasi profesional.
+                </p>
+            </div>
+
+            <p class="text-sage-700 leading-relaxed">
+                Aku telah mendampingi banyak individu secara personal sebagai <span class="italic">Teman Tumbuh</span> serta dipercaya memfasilitasi berbagai ruang refleksi dan acara <strong class="text-sage-900">Rekoleksi Anak Muda</strong>. Pintu rumah ini selalu terbuka untukmu.
+            </p>
+        </div>
+
+                <!-- Education & Experience Timeline (Right) -->
+                <div class="lg:col-span-5 bg-cream-100 p-8 rounded-3xl border border-sage-100 space-y-6 shadow-sm">
+                    <h3 class="text-2xl font-serif font-bold text-sage-800 border-b border-sage-200 pb-4">
+                        Jejak Langkah & Fokus
+                    </h3>
+
+                    <div class="space-y-6">
+                        <!-- Item 1 -->
+                        <div class="flex space-x-4">
+                            <div class="flex flex-col items-center">
+                                <div class="w-8 h-8 rounded-full bg-sage-600 text-white flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div class="w-0.5 h-full bg-sage-200 mt-2"></div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sage-800 text-base">Sarjana Psikologi (S.Psi.)</h4>
+                                <p class="text-xs text-sage-500">Fokus Psikologi Klinis & Konseling Edukatif</p>
+                                <p class="text-xs text-sage-600 mt-1 italic">Penelitian Spesifik: Luka Batin & Pemulihan Emosi</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="flex space-x-4">
+                            <div class="flex flex-col items-center">
+                                <div class="w-8 h-8 rounded-full bg-sage-200 text-sage-700 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <div class="w-0.5 h-full bg-sage-200 mt-2"></div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sage-800 text-base">Industrial HR Specialist</h4>
+                                <p class="text-xs text-sage-500">Human Resources & Employee Well-being</p>
+                                <p class="text-xs text-sage-600 mt-1">Membantu pemetaan karir dan problem adaptasi dunia kerja.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="flex space-x-4">
+                            <div class="flex flex-col items-center">
+                                <div class="w-8 h-8 rounded-full bg-sage-200 text-sage-700 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-hands-holding"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sage-800 text-base">Fasilitator Rekoleksi & Pendampingan</h4>
+                                <p class="text-xs text-sage-500">Pemberdayaan Mental & Spiritual Remaja</p>
+                                <p class="text-xs text-sage-600 mt-1">Mengisi retreat refleksi spiritual serta mental healing kelompok.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Canvas Interactive Section: Ruang Mengurai -->
+        <section id="ruang-mengurai" class="py-20 px-6 bg-gradient-to-b from-cream-100 to-cream-50 border-t border-sage-100">
+            <div class="max-w-5xl mx-auto space-y-12">
+                <div class="text-center space-y-4">
+                    <span class="text-terracotta-600 font-semibold tracking-wider uppercase text-sm">Interaktif</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-sage-800">
+                        Ruang Mengurai Benang Kusut
+                    </h2>
+                    <p class="text-sage-700 max-w-2xl mx-auto text-sm md:text-base">
+                        Apakah kepalamu sedang penuh dan terasa seperti benang yang terlilit? <br>
+                        <strong>Coba urai benang kusut di bawah ini dengan menggeser titik-titik tersebut saling berjauhan!</strong>
+                    </p>
+                </div>
+
+                <!-- Canvas Card Container -->
+                <div class="bg-white p-4 md:p-8 rounded-3xl shadow-xl shadow-sage-200/50 border border-sage-100 relative">
+                    <!-- Helper Overlay -->
+                    <div id="canvasHelper" class="absolute inset-0 bg-sage-900/10 backdrop-blur-[2px] rounded-3xl flex flex-col items-center justify-center text-center p-6 z-20 transition-all duration-500">
+                        <div class="bg-white/95 p-6 rounded-2xl shadow-lg max-w-sm space-y-4">
+                            <div class="text-terracotta-500 text-4xl animate-bounce">
+                                <i class="fa-solid fa-hand-pointer"></i>
+                            </div>
+                            <h4 class="font-bold text-sage-800 text-lg">Sentuh & Geser Simpul Pikiran</h4>
+                            <p class="text-xs text-sage-600">
+                                Geser titik merah menjauh dari satu sama lain agar benang merah yang tegang melonggar dan mekar menjadi dedaunan hijau.
+                            </p>
+                            <button onclick="startInteractiveCanvas()" class="w-full bg-sage-600 hover:bg-sage-700 text-white py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all">
+                                Mulai Mengurai
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Canvas -->
+                    <div class="relative w-full aspect-[4/3] md:aspect-[16/9] max-h-[500px] overflow-hidden rounded-2xl bg-cream-50 border border-sage-100">
+                        <canvas id="interactiveCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+                        
+                        <!-- Success Message -->
+                        <div id="successCard" class="hidden absolute top-4 left-4 right-4 bg-sage-600/95 backdrop-blur-md text-white p-4 rounded-xl text-center shadow-lg border border-sage-500 z-10 transition-all">
+                            <h5 class="font-bold text-sm md:text-base mb-1 flex items-center justify-center">
+                                <i class="fa-solid fa-circle-check text-terracotta-200 mr-2 text-lg"></i> Hebat! Kamu sudah mulai mengurainya.
+                            </h5>
+                            <p class="text-xs text-sage-100">
+                                Perlahan-lahan, benang kusut dalam kepalamu akan terasa lebih longgar bila dibagikan bersama Teman Tumbuh yang tepat.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex flex-wrap justify-center gap-3">
+                        <span class="inline-flex items-center text-xs px-3 py-1 bg-red-100 text-red-800 rounded-full font-medium">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-500 mr-1.5"></span> Terlilit (Merah & Tegang)
+                        </span>
+                        <span class="inline-flex items-center text-xs px-3 py-1 bg-green-100 text-green-800 rounded-full font-medium">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span> Terurai (Hijau & Berdaun)
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="layanan" class="py-24 px-6 max-w-6xl mx-auto space-y-16">
+            <div class="text-center space-y-4">
+                <span class="text-terracotta-600 font-semibold tracking-wider uppercase text-sm">Layanan Pendampingan</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-sage-800">
+                    Bagaimana Kita Bisa Berjalan Bersama?
+                </h2>
+                <p class="text-sage-700 max-w-2xl mx-auto text-sm md:text-base">
+                    Pilihlah wadah bertumbuh yang paling sesuai dengan kebutuhanmu saat ini. Semua layanan dirancang berdasarkan ilmu psikologi klinis dan pengalaman nyata di industri kerja.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-3xl border border-sage-100 shadow-sm flex flex-col justify-between hover:shadow-lg transition-all">
+                    <div class="space-y-6">
+                        <div class="w-14 h-14 bg-sage-100 rounded-2xl flex items-center justify-center text-sage-700 text-2xl">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <h3 class="text-2xl font-serif font-bold text-sage-800">Sesi Teman Berjalan (1-on-1 Sharing)</h3>
+                        <p class="text-sm text-sage-600 leading-relaxed">
+                            Sesi curhat terarah dan intim (online/offline) bebas dari penghakiman. Ruang yang aman untuk merilis emosi negatif, mengurai kecemasan hidup, ataupun memetakan luka batin masa lalu.
+                        </p>
+                        <ul class="text-xs text-sage-600 space-y-2 pt-2">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-terracotta-500 mr-2"></i> Durasi 60 - 90 Menit</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-terracotta-500 mr-2"></i> Metode Jurnaling & Refleksi Terarah</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-terracotta-500 mr-2"></i> Langkah Tindakan Solutif (Action Plan)</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-terracotta-500 mr-2"></i> Kerahasiaan 100% Terjamin</li>
+                        </ul>
+                    </div>
+                    <div class="pt-8">
+                        <a href="#kontak" class="block w-full text-center bg-sage-600 hover:bg-sage-700 text-white font-medium py-3 rounded-xl transition-colors">Tanya Sesi Privat</a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white p-8 rounded-3xl border border-sage-100 shadow-sm flex flex-col justify-between hover:shadow-lg transition-all relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-terracotta-500 text-white text-[10px] uppercase font-bold tracking-widest px-4 py-1.5 rounded-bl-xl">Best Value</div>
+                    <div class="space-y-6">
+                        <div class="w-14 h-14 bg-terracotta-100 rounded-2xl flex items-center justify-center text-terracotta-600 text-2xl">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="text-2xl font-serif font-bold text-sage-800">Career & Life-Transition Mentoring</h3>
+                        <p class="text-sm text-sage-600 leading-relaxed">
+                            Butuh pendampingan persiapan karir? Khusus untuk anak muda yang sedang mengalami <span class="italic">Quarter-Life Crisis</span>, stres kuliah/kerja, atau persiapan interview kerja dari sudut pandang mantan HRD.
+                        </p>
+                        <ul class="text-xs text-sage-600 space-y-2 pt-2">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-terracotta-500 mr-2"></i> Review CV & Simulasi Wawancara</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-terracotta-500 mr-2"></i> Penemuan Ikigai & Value Karir</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-terracotta-500 mr-2"></i> Strategi Hadapi Tekanan Kerja</li>
+                        </ul>
+                    </div>
+                    <div class="pt-8">
+                        <a href="#kontak" class="block w-full text-center bg-terracotta-500 hover:bg-terracotta-600 text-white font-medium py-3 rounded-xl transition-colors">Konsultasi Karir</a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-3xl border border-sage-100 shadow-sm flex flex-col justify-between hover:shadow-lg transition-all">
+                    <div class="space-y-6">
+                        <div class="w-14 h-14 bg-cream-200 rounded-2xl flex items-center justify-center text-sage-800 text-2xl">
+                            <i class="fa-solid fa-fire-burner"></i>
+                        </div>
+                        <h3 class="text-2xl font-serif font-bold text-sage-800">Fasilitator Rekoleksi & Psikoedukasi</h3>
+                        <p class="text-sm text-sage-600 leading-relaxed">
+                            Kolaborasi khusus bersama komunitas, sekolah, universitas, atau organisasi keagamaan untuk membawakan materi seputar kesehatan mental, meditasi, dan pemulihan luka batin bersama.
+                        </p>
+                        <ul class="text-xs text-sage-600 space-y-2 pt-2">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-terracotta-500 mr-2"></i> Desain Sesi Sesuai Kebutuhan Grup</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-terracotta-500 mr-2"></i> Aktivitas Refleksi Interaktif & Meditatif</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-terracotta-500 mr-2"></i> Penyebaran Literasi Kesehatan Mental</li>
+                        </ul>
+                    </div>
+                    <div class="pt-8">
+                        <a href="#kontak" class="block w-full text-center bg-sage-600 hover:bg-sage-700 text-white font-medium py-3 rounded-xl transition-colors">Undang Sebagai Pembicara</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disclaimer Box -->
+            <div class="bg-sage-100 border border-sage-200 p-6 md:p-8 rounded-3xl max-w-4xl mx-auto flex items-start space-x-4">
+                <div class="text-sage-700 text-xl mt-1"><i class="fa-solid fa-circle-info"></i></div>
+                <div class="space-y-1.5 text-xs md:text-sm text-sage-700 leading-relaxed">
+                    <span class="font-bold text-sage-800 block">Pemberitahuan Etis & Keamanan Medis:</span>
+                    Layanan di Teman Tumbuh berfokus pada pendampingan psikoedukasi, pemetaan diri, serta Pertolongan Pertama Psikologis (Psychological First Aid / PFA). Layanan ini tidak menyediakan diagnosis medis psikologis atau terapi psikis klinis berat. Jika ditemukan tanda-tanda gangguan klinis mayor pada proses pendampingan, saya akan merujuk klien secara profesional ke Psikolog Klinis berlisensi (S2 Profesi) atau Psikiater.
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials / Quote of Healing -->
+        <section class="py-24 bg-sage-600 text-white px-6 text-center relative overflow-hidden">
+            <!-- Decorative circle backdrops -->
+            <div class="absolute -top-12 -left-12 w-64 h-64 rounded-full bg-sage-700 opacity-50 z-0"></div>
+            <div class="absolute -bottom-24 -right-12 w-96 h-96 rounded-full bg-sage-500 opacity-30 z-0"></div>
+            
+            <div class="max-w-4xl mx-auto space-y-8 relative z-10">
+            <div class="text-terracotta-200 text-5xl">
+                <i class="fa-solid fa-quote-left"></i>
+            </div>
+            <blockquote class="text-2xl md:text-4xl font-serif italic leading-snug">
+                "Luka batin masa lalu bukan salahmu, tetapi berdamai dan menyembuhkannya adalah bentuk cinta terbaik bagi masa depanmu sendiri."
+            </blockquote>
+            <cite class="block font-sans text-sm tracking-wider uppercase text-terracotta-100 font-semibold">— Katharina Arin, S.Psi.</cite>
+        </div>
+    </section>
+
+        <!-- Contact Section -->
+        <section id="kontak" class="py-24 px-6 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                
+                <!-- Contact Info Left -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-terracotta-600 font-semibold tracking-wider uppercase text-sm">Mulai Perjalananmu</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-sage-800">
+                        Mari Terhubung
+                    </h2>
+                    <p class="text-sage-700 leading-relaxed">
+                        Pikiran yang kusut akan terasa lebih ringan jika diceritakan kepada orang yang tepat. Kirim pesanmu sekarang untuk menjadwalkan sesi pendampingan pertama.
+                    </p>
+
+                    <div class="space-y-4 pt-4 text-sm text-sage-700">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-sage-100 flex items-center justify-center text-sage-700"><i class="fa-solid fa-envelope"></i></div>
+                            <span>k.anggun.dwi.n@gmail.com</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-sage-100 flex items-center justify-center text-sage-700"><i class="fa-brands fa-whatsapp"></i></div>
+                            <span>+62 812-3456-7890 (Contoh Kontak)</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-sage-100 flex items-center justify-center text-sage-700"><i class="fa-solid fa-location-dot"></i></div>
+                            <span>Pendampingan Online & Offline (Yogyakarta/Sekitar)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Right -->
+                <div class="lg:col-span-7 bg-white p-8 md:p-10 rounded-3xl border border-sage-100 shadow-xl shadow-sage-200/40">
+                    <form id="bookingForm" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label for="name" class="block text-xs font-semibold text-sage-700 uppercase tracking-wider">Nama Lengkap</label>
+                                <input type="text" id="name" required class="w-full bg-cream-50 border border-sage-100 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sage-600 text-sm" placeholder="Contoh: Budi Prasetyo">
+                            </div>
+                            <div class="space-y-2">
+                                <label for="email" class="block text-xs font-semibold text-sage-700 uppercase tracking-wider">Alamat Email</label>
+                                <input type="email" id="email" class="w-full bg-cream-50 border border-sage-100 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sage-600 text-sm" placeholder="Contoh: budi@gmail.com">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label for="age" class="block text-xs font-semibold text-sage-700 uppercase tracking-wider">Usia</label>
+                                <input type="number" id="age" required class="w-full bg-cream-50 border border-sage-100 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sage-600 text-sm" placeholder="Contoh: 21">
+                            </div>
+                            <div class="space-y-2">
+                                <label for="service" class="block text-xs font-semibold text-sage-700 uppercase tracking-wider">Layanan yang Diinginkan</label>
+                                <select id="service" required class="w-full bg-cream-50 border border-sage-100 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sage-600 text-sm">
+                                    <option value="" disabled selected>Pilih Layanan...</option>
+                                    <option value="Sesi Teman Berjalan (1-on-1)">Sesi Teman Berjalan (1-on-1)</option>
+                                    <option value="Career & Life Mentoring">Career & Life-Transition Mentoring</option>
+                                    <option value="Fasilitator Rekoleksi / Psikoedukasi">Rekoleksi / Psikoedukasi Grup</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="message" class="block text-xs font-semibold text-sage-700 uppercase tracking-wider">Ceritakan sedikit kegelisahanmu saat ini</label>
+                            <textarea id="message" rows="4" required class="w-full bg-cream-50 border border-sage-100 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sage-600 text-sm resize-none" placeholder="Tuliskan tantangan, luka batin, atau hal yang ingin kamu urai bersama..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold py-4 rounded-xl shadow-lg shadow-terracotta-100 transition-all">
+                            Hubungkan ke WhatsApp <i class="fa-brands fa-whatsapp ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-sage-900 text-sage-200 py-12 px-6 border-t border-sage-800">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0 text-sm">
+            <div class="text-center md:text-left space-y-2">
+                <span class="text-xl font-serif font-bold text-white tracking-wide">teman<span class="text-terracotta-500">tumbuh.</span></span>
+                <p class="text-xs text-sage-400">Teman Berjalan Bersama & Pendamping Pengembangan Anak Muda</p>
+            </div>
+
+            <div class="text-center md:text-right space-y-2 text-xs text-sage-400">
+                <p>&copy; 2026 Teman Tumbuh — Katharina Anggun Dwi Novitasari, S.Psi. All rights reserved.</p>
+                <p>Dibuat dengan penuh rasa aman untuk masa depan sehat mental anak muda.</p>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- Script for Dynamic Interactive Canvas Elements -->
+<script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on nav link click
+        const mobileNavLinks = mobileMenu.querySelectorAll('a');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        /* --- 1. Calming Ambient Canvas Background --- */
+        const ambientCanvas = document.getElementById('ambientCanvas');
+        const actx = ambientCanvas.getContext('2d');
+        let particlesArray = [];
+
+        function resizeAmbientCanvas() {
+            ambientCanvas.width = window.innerWidth;
+            ambientCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeAmbientCanvas);
+        resizeAmbientCanvas();
+
+        class SeedParticle {
+            constructor() {
+                this.x = Math.random() * ambientCanvas.width;
+                this.y = Math.random() * ambientCanvas.height + ambientCanvas.height;
+                this.size = Math.random() * 4 + 1.5;
+                this.speedY = Math.random() * -0.5 - 0.2;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.alpha = Math.random() * 0.5 + 0.1;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = Math.random() * 0.01 - 0.005;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.angle) * 0.2;
+                this.angle += this.spin;
+                if (this.y < -10) {
+                    this.y = ambientCanvas.height + 10;
+                    this.x = Math.random() * ambientCanvas.width;
+                }
+            }
+            draw() {
+                actx.save();
+                actx.globalAlpha = this.alpha;
+                actx.fillStyle = '#5f7d67'; // Soft Sage Green seeds/leaves
+                actx.beginPath();
+                // Draw leaf/seed shape
+                actx.translate(this.x, this.y);
+                actx.rotate(this.angle);
+                actx.ellipse(0, 0, this.size, this.size * 2, 0, 0, Math.PI * 2);
+                actx.fill();
+                actx.restore();
+            }
+        }
+
+        function initAmbientCanvas() {
+            particlesArray = [];
+            const count = Math.min(Math.floor(window.innerWidth / 30), 40);
+            for (let i = 0; i < count; i++) {
+                particlesArray.push(new SeedParticle());
+            }
+        }
+        initAmbientCanvas();
+
+        function animateAmbient() {
+            actx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+            particlesArray.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateAmbient);
+        }
+        animateAmbient();
+
+
+        /* --- 2. Interactive Canvas: Ruang Mengurai Benang Kusut --- */
+        const intCanvas = document.getElementById('interactiveCanvas');
+        const ictx = intCanvas.getContext('2d');
+        let nodes = [];
+        let selectedNode = null;
+        let isDragging = false;
+        let canvasActive = false;
+        
+        const nodeLabels = [
+            "Luka Batin",
+            "Burnout Kerja",
+            "Quarter-Life Crisis",
+            "Kecemasan Karir",
+            "Ekspektasi Sosial"
+        ];
+
+        function resizeInteractiveCanvas() {
+            const rect = intCanvas.parentNode.getBoundingClientRect();
+            intCanvas.width = rect.width;
+            intCanvas.height = rect.height || 350;
+            if (nodes.length > 0) {
+                // Keep nodes within boundary on resize
+                nodes.forEach(n => {
+                    n.x = Math.min(Math.max(n.x, 60), intCanvas.width - 60);
+                    n.y = Math.min(Math.max(n.y, 60), intCanvas.height - 60);
+                });
+            }
+        }
+        window.addEventListener('resize', resizeInteractiveCanvas);
+
+        class InteractiveNode {
+            constructor(label, x, y) {
+                this.label = label;
+                this.x = x;
+                this.y = y;
+                this.radius = 22;
+                this.baseRadius = 22;
+                this.isTangled = true;
+                this.scale = 1;
+            }
+            draw() {
+                // Pulsing effect
+                if (this.isTangled) {
+                    this.radius = this.baseRadius + Math.sin(Date.now() * 0.005) * 2;
+                } else {
+                    this.radius = this.baseRadius + 1;
+                }
+
+                // Node background glow
+                ictx.beginPath();
+                ictx.arc(this.x, this.y, this.radius + 8, 0, Math.PI * 2);
+                ictx.fillStyle = this.isTangled ? 'rgba(217, 136, 82, 0.1)' : 'rgba(95, 125, 103, 0.15)';
+                ictx.fill();
+
+                // Core Node circle
+                ictx.beginPath();
+                ictx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ictx.fillStyle = this.isTangled ? '#d98852' : '#5f7d67'; // Terracotta vs Sage
+                ictx.fill();
+                ictx.strokeStyle = '#fff';
+                ictx.lineWidth = 3;
+                ictx.stroke();
+
+                // Flower petals for untangled nodes
+                if (!this.isTangled) {
+                    ictx.fillStyle = '#f5cca9';
+                    for (let i = 0; i < 5; i++) {
+                        let angle = (i * Math.PI * 2) / 5 + (Date.now() * 0.001);
+                        let px = this.x + Math.cos(angle) * (this.radius + 6);
+                        let py = this.y + Math.sin(angle) * (this.radius + 6);
+                        ictx.beginPath();
+                        ictx.arc(px, py, 6, 0, Math.PI * 2);
+                        ictx.fill();
+                    }
+                }
+
+                // Label Text
+                ictx.fillStyle = '#2d3d32';
+                ictx.font = 'bold 12px "Plus Jakarta Sans"';
+                ictx.textAlign = 'center';
+                ictx.textBaseline = 'top';
+                ictx.fillText(this.label, this.x, this.y + this.radius + 12);
+            }
+        }
+
+        function setupNodes() {
+            nodes = [];
+            const margin = 80;
+            const cx = intCanvas.width / 2;
+            const cy = intCanvas.height / 2;
+
+            // Generate tangled coordinates (clustered close to center)
+            nodeLabels.forEach((label, index) => {
+                const angle = (index * Math.PI * 2) / nodeLabels.length;
+                // Place initially very close together so they are deeply tangled
+                const x = cx + Math.cos(angle) * (40 + Math.random() * 20);
+                const y = cy + Math.sin(angle) * (40 + Math.random() * 20);
+                nodes.push(new InteractiveNode(label, x, y));
+            });
+        }
+
+        function startInteractiveCanvas() {
+            document.getElementById('canvasHelper').classList.add('opacity-0', 'pointer-events-none');
+            canvasActive = true;
+            resizeInteractiveCanvas();
+            setupNodes();
+            drawInteractiveLoop();
+        }
+
+        // Draw connections (Tangled vs Clean/Leafy)
+        function drawConnections() {
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const n1 = nodes[i];
+                    const n2 = nodes[j];
+                    const dx = n1.x - n2.x;
+                    const dy = n1.y - n2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    ictx.beginPath();
+                    
+                    // Connection Status
+                    if (dist < 150) { // Too close = Tangled
+                        n1.isTangled = true;
+                        n2.isTangled = true;
+
+                        // Draw wavy, messy red lines
+                        ictx.strokeStyle = 'rgba(239, 68, 68, 0.4)';
+                        ictx.lineWidth = 3;
+                        
+                        // Draw messy jagged curve
+                        ictx.moveTo(n1.x, n1.y);
+                        const midX = (n1.x + n2.x) / 2;
+                        const midY = (n1.y + n2.y) / 2;
+                        ictx.quadraticCurveTo(
+                            midX + (Math.random() * 20 - 10), 
+                            midY + (Math.random() * 20 - 10), 
+                            n2.x, n2.y
+                        );
+                    } else { // Far enough = Smooth & Leafy Green
+                        n1.isTangled = false;
+                        n2.isTangled = false;
+                        
+                        ictx.strokeStyle = 'rgba(95, 125, 103, 0.5)';
+                        ictx.lineWidth = 2;
+                        ictx.moveTo(n1.x, n1.y);
+                        
+                        // Draw gentle leaf curve
+                        const cx = (n1.x + n2.x) / 2;
+                        const cy = (n1.y + n2.y) / 2 + 15;
+                        ictx.quadraticCurveTo(cx, cy, n2.x, n2.y);
+                    }
+                    ictx.stroke();
+                }
+            }
+        }
+
+        function checkTangleStatus() {
+            let allUntangled = true;
+            for (let i = 0; i < nodes.length; i++) {
+                let tangledCount = 0;
+                for (let j = 0; j < nodes.length; j++) {
+                    if (i === j) continue;
+                    const dist = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+                    if (dist < 140) {
+                        tangledCount++;
+                    }
+                }
+                if (tangledCount > 0) {
+                    nodes[i].isTangled = true;
+                    allUntangled = false;
+                } else {
+                    nodes[i].isTangled = false;
+                }
+            }
+
+            const successCard = document.getElementById('successCard');
+            if (allUntangled) {
+                successCard.classList.remove('hidden');
+            } else {
+                successCard.classList.add('hidden');
+            }
+        }
+
+        function drawInteractiveLoop() {
+            if (!canvasActive) return;
+            ictx.clearRect(0, 0, intCanvas.width, intCanvas.height);
+            
+            // Draw therapeutic text on background canvas
+            ictx.fillStyle = 'rgba(95, 125, 103, 0.08)';
+            ictx.font = 'italic 20px "Playfair Display"';
+            ictx.textAlign = 'center';
+            ictx.fillText("Ruang Aman Pendampingan", intCanvas.width / 2, 40);
+
+            drawConnections();
+            checkTangleStatus();
+
+            nodes.forEach(n => n.draw());
+
+            requestAnimationFrame(drawInteractiveLoop);
+        }
+
+        // Handle Touch & Mouse drags in Canvas
+        function getMousePos(evt) {
+            const rect = intCanvas.getBoundingClientRect();
+            const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+            const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function startDrag(evt) {
+            if (!canvasActive) return;
+            const pos = getMousePos(evt);
+            for (let n of nodes) {
+                const dist = Math.hypot(n.x - pos.x, n.y - pos.y);
+                if (dist < n.radius + 10) {
+                    selectedNode = n;
+                    isDragging = true;
+                    break;
+                }
+            }
+        }
+
+        function drag(evt) {
+            if (isDragging && selectedNode) {
+                evt.preventDefault();
+                const pos = getMousePos(evt);
+                // Clamp node inside canvas boundaries
+                selectedNode.x = Math.min(Math.max(pos.x, 40), intCanvas.width - 40);
+                selectedNode.y = Math.min(Math.max(pos.y, 40), intCanvas.height - 40);
+            }
+        }
+
+        function endDrag() {
+            isDragging = false;
+            selectedNode = null;
+        }
+
+        // Mouse Listeners
+        intCanvas.addEventListener('mousedown', startDrag);
+        intCanvas.addEventListener('mousemove', drag);
+        intCanvas.addEventListener('mouseup', endDrag);
+        intCanvas.addEventListener('mouseleave', endDrag);
+
+        // Touch Listeners (Mobile friendly)
+        intCanvas.addEventListener('touchstart', startDrag, {passive: false});
+        intCanvas.addEventListener('touchmove', drag, {passive: false});
+        intCanvas.addEventListener('touchend', endDrag);
+
+
+        /* --- 3. Form Handling (WhatsApp Integration) --- */
+    function handleFormSubmit(event) {
+        event.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value || 'Tidak dicantumkan';
+        const age = document.getElementById('age').value;
+        const service = document.getElementById('service').value;
+        const message = document.getElementById('message').value;
+
+        // Formulate professional yet warm message for WA
+        const text = `Halo Mbak Arin, saya ingin terhubung dengan Teman Tumbuh.%0A%0A` +
+                     `*Nama:* ${name}%0A` +
+                     `*Email:* ${email}%0A` +
+                     `*Usia:* ${age} tahun%0A` +
+                     `*Layanan:* ${service}%0A` +
+                     `*Kegelisahan/Masalah:* ${message}%0A%0A` +
+                     `Terima kasih, mohon info ketersediaan jadwalnya ya Mbak.`;
+
+        // WhatsApp link (using placeholder WA number)
+        const waNumber = "6281234567890"; 
+        const waUrl = `https://api.whatsapp.com/send?phone=${waNumber}&text=${text}`;
+        
+        window.open(waUrl, '_blank');
+    }
+</script>
+</body>
+</html>
